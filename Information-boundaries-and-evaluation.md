@@ -10,7 +10,7 @@ The native path projects each seat separately. The small kernel's `src/policy-bo
 
 Declare the environment and agent hashes, exact decks, opponent mixture, seat pairing, seeds, budgets and error treatment before inspecting results. Keep development material separate from untouched confirmation seeds. Reusing inspected results for tuning consumes their held-out status.
 
-Report actual outcomes and paired-seed uncertainty alongside failures, truncations, rejected commands, helper routes and decision coverage. An error or operational cap is not an invented strategic loss. A high imitation-agreement score, completed training run or favorable point estimate alone does not establish improved playing strength. Preserve the champion until comparison evidence supports promotion.
+Report actual outcomes and paired-seed uncertainty alongside failures, truncations, rejected commands, helper routes and decision coverage. Apply the declared failure contract and retain the reason separately from natural game outcomes. A high imitation-agreement score, completed training run or favorable point estimate alone does not establish improved playing strength. Preserve the champion until comparison evidence supports promotion.
 
 The kernel regression suite runs with:
 
@@ -19,6 +19,12 @@ node scripts/evaluate-suite.mjs experiments/offline-suite-v2.json
 ```
 
 Its Basic-only fixtures and heuristic opponents test that declared contract. They do not measure native Standard strength or calibrate a TCG Live rating. The native foundation supports separate experiments with their own versioned contracts. Use [published experiment receipts](https://github.com/haidmoham/tcg-agent/tree/main/repro) for exact reproduction, rather than assuming different runtimes, prompt routes or opponent bytes are comparable.
+
+## Native strength ladder
+
+The native ladder is now implemented around the frozen runner. `scripts/run-native-ladder.mjs` consumes a fixed private match manifest, and `scripts/report-native-ladder.mjs` imports retained evidence into compatible pools. See the [versioned audit](https://github.com/haidmoham/tcg-agent/blob/3da3fc5/docs/native-ladder-audit.json), [example manifest](https://github.com/haidmoham/tcg-agent/blob/3da3fc5/experiments/native-ladder-development.example.json) and their source entry points for the exact contract.
+
+It retains full-player signatures, environment/scenario identity, seed pairs, all cross-play cells and paired uncertainty. Missing cells stay unmeasured. Running previews are not fixed-endpoint evidence, and consumed confirmation cannot become fresh confirmation. Its declared failure contract distinguishes policy forfeits, command-cap draws and invalid shared failures. The reporter never promotes a candidate. This paragraph was checked against source `3da3fc5` after the initial wiki migration review.
 
 ## External play and prior art
 
