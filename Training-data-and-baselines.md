@@ -10,6 +10,14 @@ Supervised imitation and outcome PPO have been implemented and run. The [human-b
 
 Evaluate hypotheses by information gained per compute cost. Freeze old policies as explicit opponents when useful. Change one major experimental variable at a time, preserve negatives and interrupted attempts, and distinguish a pipeline check from playing-strength evidence. No method is preferred independently of measured strength.
 
+## Model7 search and outcome training
+
+The [versioned Model7 recipe and execution guide](https://github.com/haidmoham/tcg-agent/tree/main/repro/model7-overnight-001) use policy/value-guided native search, current-policy self-play and policy cross-entropy on search visits plus value error on natural game outcomes. The preserved first-baseline supplies the initial actor/critic tensors; a new optimizer serves the changed objective. Frozen baseline and teacher opponents provide a declared training mixture. This is an AlphaZero-inspired adaptation with actor-visible, current-view constrained hypothetical worlds, not a perfect-information solver or an equilibrium guarantee.
+
+Only accepted nonforced search decisions receive visit targets. Helpers, unsupported roots, forced empty answers and execution failures supply no invented search labels. Native-validated forced responses advance the hypothetical game without synthetic policy or value outputs. Whole-batch exclusion can change the admitted training distribution; retain all available failed and interrupted evidence and report its frequency.
+
+The [recovery protocol](https://github.com/haidmoham/tcg-agent/blob/main/repro/model7-overnight-001/protocol-v4.json) preserves one training lineage and its original six-hour deadline through engineering repairs. Source guards, metadata-only reseal proofs, independent game/search seeds, immutable checkpoint announcements and separate collection/update timings support reproduction. Operational controller repairs must preserve the pinned player identity. A separate fresh 512-pair gameplay comparison measures whole-player strength; training loss and small engineering checks do not establish improvement.
+
 ## Data boundaries
 
 Keep tournament, participant, deck version, match, card and decision identities separate. Preserve match versus game, byes, ties, drops and rematches. Split by event, date, deck and player where appropriate; keep games from one match together. Separate observed decks from inferred archetypes and preserve unknowns.
