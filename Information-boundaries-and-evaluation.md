@@ -20,6 +20,16 @@ node scripts/evaluate-suite.mjs experiments/offline-suite-v2.json
 
 Its Basic-only fixtures and heuristic opponents test that declared contract. They do not measure native Standard strength or calibrate a TCG Live rating. The native foundation supports separate experiments with their own versioned contracts. Use [published experiment receipts](https://github.com/haidmoham/tcg-agent/tree/main/repro) for exact reproduction, rather than assuming different runtimes, prompt routes or opponent bytes are comparable.
 
+## Design an experiment that can answer the question
+
+Before an experiment intended to conclude playing strength or performance, declare the comparison, the smallest effect that would change the decision, the independent sampling unit and the uncertainty criterion. Plan a sample size and compute budget sufficient to answer that question. Justify the plan with power or precision calculations using stated assumptions, or a valid sequential design. Do not select a tiny sample merely because it finishes cheaply. There is no universal useful sample size independent of the effect, variability and decision.
+
+Paired games share a seed block. Count independent seed blocks when estimating uncertainty; the two seats and many decisions or frames from a few games do not become independent replications. For performance work, identify independent workload repetitions and the conditions held fixed. Report the number of independent units alongside action/game counts and the uncertainty estimate.
+
+Small smoke, parity and debug runs remain useful when labeled non-strength engineering checks, with no strength or performance conclusion. They cannot establish that an intervention improves play, speeds up a workload, or has no effect. If the available budget cannot support a decision-relevant conclusion, state that before the run and redesign the comparison or report the result as inconclusive. Inadequate evidence cannot justify promotion.
+
+Sequential experiments may stop early under a declared, valid stopping rule with an uncertainty guarantee appropriate to repeated inspection. Preserve the original protocol and receipts. Do not inspect outcomes, change the stopping rule, and report the original fixed-sample guarantee. A confidence interval that still includes effects large enough to change the decision is not evidence of no meaningful effect.
+
 ## Native strength ladder
 
 The native ladder is now implemented around the frozen runner. `scripts/run-native-ladder.mjs` consumes a fixed private match manifest, and `scripts/report-native-ladder.mjs` imports retained evidence into compatible pools. See the [versioned audit](https://github.com/haidmoham/tcg-agent/blob/3da3fc5/docs/native-ladder-audit.json), [example manifest](https://github.com/haidmoham/tcg-agent/blob/3da3fc5/experiments/native-ladder-development.example.json) and their source entry points for the exact contract.
