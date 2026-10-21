@@ -2,6 +2,14 @@
 
 Simulation produces the current training experience. Tournament frequency can inform opponent and deck priors; it does not label the best action in a position. Policy training needs reconstructed actor information, legal alternatives and authorized trajectories. Public replay snapshots are not automatically a legal-action dataset.
 
+## Upstream reference system
+
+Use [Michal1337/pkmn-kaggle](https://github.com/Michal1337/pkmn-kaggle) and the supplied [Kaggle environments](https://github.com/Kaggle/kaggle-environments) as upstream references across the learning and execution system until evidence justifies divergence. Start from the working pipeline and interfaces, including observation tracking, encoding and transport, legal-selection semantics, simulation collection, training, opponent populations and evaluation gates. Reuse suitable authorized components before building parallel machinery; record the inspected version, inherited invariants and reasons for departures. The objective remains measured playing strength, with useful specialists retained alongside stable references.
+
+Inspect actual implementation and distinguish author-reported results from reproduced evidence. Check access, dependencies and licensing for the component being reused; availability of a wrapper does not establish availability of its engine binaries or trained weights. Match our actor-visible information, card/rule contracts and complete legal domains. Preserve sequential selection, selected-set context and explicit stopping/submission semantics where they apply rather than assuming unordered single-action scoring is equivalent. A reference method earns adoption through compatibility and measured value, not an architecture mandate.
+
+Training and evaluation should share the qualified policy/observation path. Preserve frozen comparison instruments, independent seed blocks and fresh confirmation before champion promotion. Profile our actual encoding, serialization/RPC, inference and native transitions before choosing a throughput change. An encoding-stage microbenchmark is not a whole-run speedup; qualify behavior and report end-to-end cost separately. Adopt improvements under explicit source/config identities at clean experiment boundaries, preserving earlier runtimes and receipts.
+
 ## Frozen references and completed work
 
 The active reference is first-baseline, the unchanged former Model6 update23 ordinary actor plus its pinned selector. [The released foundation guide](https://github.com/haidmoham/tcg-agent/blob/environment-v1.0.0/docs/first-baseline-foundation.md) identifies its weights, catalog, runtime and preservation contract by hash.
@@ -30,4 +38,4 @@ Human choices, model choices, helper choices and driver failures need separate a
 
 The [versioned source survey](https://github.com/haidmoham/tcg-agent/blob/b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d/docs/training-data-and-baselines.md) preserves inspected tournament APIs, catalogs, replay samples and research implementations with their original citations and license limitations. Its observed service limits, availability and dated metagame gaps describe that inspection, not a live service guarantee. Verify present access and licensing before new ingestion. Do not bypass access denials or publish private assets.
 
-Reviewed against source `b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d`. Historical statements that no training or learned policy existed applied to the initial milestone and are superseded by the published experiment records above.
+Baseline and data-boundary history reviewed against source `b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d`. The upstream-reference direction was updated on 2026-10-21 at the user's request. Historical statements that no training or learned policy existed applied to the initial milestone and are superseded by the published experiment records above.
