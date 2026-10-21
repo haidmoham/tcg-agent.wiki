@@ -1,0 +1,25 @@
+# Training data and baselines
+
+Simulation produces the current training experience. Tournament frequency can inform opponent and deck priors; it does not label the best action in a position. Policy training needs reconstructed actor information, legal alternatives and authorized trajectories. Public replay snapshots are not automatically a legal-action dataset.
+
+## Frozen references and completed work
+
+The active reference is first-baseline, the unchanged former Model6 update23 ordinary actor plus its pinned selector. [The released foundation guide](https://github.com/haidmoham/tcg-agent/blob/environment-v1.0.0/docs/first-baseline-foundation.md) identifies its weights, catalog, runtime and preservation contract by hash.
+
+Supervised imitation and outcome PPO have been implemented and run. The [human-bootstrap record](https://github.com/haidmoham/tcg-agent/blob/b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d/docs/supervised-bootstrap.md) and [outcome-pilot result](https://github.com/haidmoham/tcg-agent/blob/b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d/docs/model7-outcome-pilot-result.json) retain completed experiments. The latter records 24 training games, four batch updates and a 22–42 confirmation result with no promotion. These historical results do not justify replacing first-baseline. Current research results belong in the research owner's versioned ledger and receipts, not a second changing wiki scorecard.
+
+Evaluate hypotheses by information gained per compute cost. Freeze old policies as explicit opponents when useful. Change one major experimental variable at a time, preserve negatives and interrupted attempts, and distinguish a pipeline check from playing-strength evidence. No method is preferred independently of measured strength.
+
+## Data boundaries
+
+Keep tournament, participant, deck version, match, card and decision identities separate. Preserve match versus game, byes, ties, drops and rematches. Split by event, date, deck and player where appropriate; keep games from one match together. Separate observed decks from inferred archetypes and preserve unknowns.
+
+A reproducible metagame export needs its event window, canonical event IDs, distinct participation denominator, unknown-deck count, exclusions, archetype mapping and snapshot time. Retain original shares before renormalizing admitted subsets. Equal-weight deck fixtures are designed controls, not observed metagame frequencies.
+
+Human choices, model choices, helper choices and driver failures need separate attribution. Accepted complete human labels may support imitation; they are not on-policy PPO samples when behavior log-probability is unknown. Retain privacy masks and complete prompt semantics. Inspect a failure replay before changing policy behavior.
+
+## Source research
+
+The [versioned source survey](https://github.com/haidmoham/tcg-agent/blob/b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d/docs/training-data-and-baselines.md) preserves inspected tournament APIs, catalogs, replay samples and research implementations with their original citations and license limitations. Its observed service limits, availability and dated metagame gaps describe that inspection, not a live service guarantee. Verify present access and licensing before new ingestion. Do not bypass access denials or publish private assets.
+
+Reviewed against source `b9dc8f7fb2895ef36b34f5a643bca9d70b35fb5d`. Historical statements that no training or learned policy existed applied to the initial milestone and are superseded by the published experiment records above.
